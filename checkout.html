@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Eekoh</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="checkout.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="top-nav-header">
+        <a href="index.html" class="back-link-top">
+            <i class="fa-solid fa-chevron-left"></i> Back to Home
+        </a>
+    </header>
+
+    <div class="checkout-container">
+        
+        <div class="checkout-left">
+            
+            <div class="checkout-branding">
+                <a href="index.html">
+                    <img src="Images/eekoh_x_scs.svg" alt="Eekoh Logo" class="brand-img">
+                </a>
+            </div>
+
+            <div class="express-checkout" style="text-align: center; margin-bottom: 20px;">
+                <p class="express-title" style="font-size: 14px; color: #555; margin-bottom: 10px;">Express Checkout (via Stripe)</p>
+                
+                <div class="express-buttons" style="display: flex; gap: 10px; justify-content: center;">
+                    
+                    <div class="btn-express btn-apple" style="
+                        background-color: black; 
+                        color: white; 
+                        padding: 10px 20px; 
+                        border-radius: 4px; 
+                        display: inline-flex; 
+                        align-items: center; 
+                        gap: 8px; 
+                        font-weight: bold;
+                        cursor: default; 
+                        opacity: 0.8;">
+                        <i class="fa-brands fa-apple" style="font-size: 18px;"></i> Pay
+                    </div>
+            
+                    <div class="btn-express btn-google" style="
+                        background-color: black; 
+                        color: white; 
+                        padding: 10px 20px; 
+                        border-radius: 4px; 
+                        display: inline-flex; 
+                        align-items: center; 
+                        gap: 8px; 
+                        font-weight: bold;
+                        cursor: default; 
+                        opacity: 0.8;">
+                        <i class="fa-brands fa-google" style="font-size: 18px;"></i> Pay
+                    </div>
+                </div>
+            
+                <p style="font-size: 11px; color: #999; margin-top: 5px;">Available in next step</p>
+            
+                <div class="divider-or" style="margin: 15px 0; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                    <span style="height: 1px; width: 40%; background: #ddd;"></span>
+                    <span class="or-text" style="color: #777; font-size: 12px; font-weight: bold;">OR</span>
+                    <span style="height: 1px; width: 40%; background: #ddd;"></span>
+                </div>
+            </div>
+
+            <div class="checkout-steps">
+                <span class="step active">Information</span>
+                <span class="step-divider"><i class="fa-solid fa-chevron-right"></i></span>
+                <span class="step">Shipping</span>
+                <span class="step-divider"><i class="fa-solid fa-chevron-right"></i></span>
+                <span class="step">Payment</span>
+            </div>
+
+            <div class="form-section">
+                <h3>Contact Information</h3>
+                <input type="email" id="email" placeholder="Email address" class="input-field full-width" required>
+            </div>
+
+            <div class="form-section">
+                <h3>Shipping Address</h3>
+                
+                <div class="form-row">
+                    <input type="text" id="emri" placeholder="First name" class="input-field" required>
+                    <input type="text" id="mbiemri" placeholder="Last name" class="input-field" required>
+                </div>
+
+                <input type="text" id="adresa" placeholder="Address" class="input-field full-width" required>
+                <input type="text" placeholder="Apartment, suite, etc. (optional)" class="input-field full-width">
+
+                <div class="form-row">
+                    <input type="text" id="qyteti" placeholder="City" class="input-field" required>
+                    <input type="text" id="zip" placeholder="Postal Code" class="input-field" required>
+                </div>
+                
+                <div class="input-wrapper" style="margin-bottom: 15px;">
+                    <label style="font-size: 12px; color: #555; margin-bottom: 5px; display:block;">Country / Region</label>
+                    <select id="country-select" class="input-field full-width" style="background: white; cursor: pointer;">
+                        <option value="Kosovo">Kosovo</option>
+                        <option value="Albania">Albania</option>
+                    </select>
+                </div>
+
+                <input type="tel" placeholder="Phone (for updates)" class="input-field full-width" required>
+
+            </div>
+
+            <div class="checkout-actions">
+                <!-- <button class="btn-continue" onclick="completeOrder()">Complete order</button> -->
+                
+                <div class="checkout-actions" style="margin-top: 20px; text-align: center;">
+                    <button id="stripe-link" type="button" style="
+                        background-color: #635bff; 
+                        color: white; 
+                        border: none; 
+                        padding: 15px 30px; 
+                        font-size: 18px; 
+                        font-weight: bold; 
+                        border-radius: 5px; 
+                        cursor: pointer; 
+                        width: 100%; 
+                        display: flex; 
+                        justify-content: center; 
+                        align-items: center; 
+                        gap: 10px;
+                        transition: background 0.3s;
+                    " onmouseover="this.style.backgroundColor='#4b45c6'" onmouseout="this.style.backgroundColor='#635bff'">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                        
+                        <span id="btn-text">Paguaj me Kartë (Stripe)</span>
+                    </button>
+                    
+                    <p style="font-size: 12px; color: #777; margin-top: 10px;">Secure payment powered by Stripe</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="checkout-right">
+            <div class="order-summary">
+                
+                <div id="order-items-container">
+                </div>
+
+                <div class="pricing-rows">
+                    <div class="price-row">
+                        <span>Subtotal</span>
+                        <span id="summary-subtotal">€250.36</span>
+                    </div>
+                    <div class="price-row">
+                        <span>Shipping</span>
+                        <span id="summary-shipping" style="font-size: 14px; font-weight: 500;">Calculated at next step</span>
+                    </div>
+                </div>
+
+                <div class="total-row">
+                    <span>Total</span>
+                    <span class="total-price" id="summary-total">€250.36</span>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="checkout.js"></script>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+<script>
+    // ==========================================
+    //  KONFIGURIME
+    // ==========================================
+    const SERVER_URL = "http://localhost:4242/create-checkout-session"; 
+    const SHIPPING_COST = 15.00; // Kosto Fikse
+
+    // EmailJS Init
+    emailjs.init("FERSJaRQp6LNWdyG5"); 
+    const SERVICE_ID = "service_qljrotg";
+    const TEMPLATE_ID = "template_hzyc53m";
+
+    // ==========================================
+    //  PJESA 1: MBUSHJA E HTML (VISUAL)
+    // ==========================================
+    function renderCartSummary() {
+        // 1. Kapim elementët sipas ID-ve të tua në HTML
+        const itemsContainer = document.getElementById('order-items-container');
+        const subtotalEl = document.getElementById('summary-subtotal');
+        const shippingEl = document.getElementById('summary-shipping');
+        const totalEl = document.getElementById('summary-total');
+
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let subtotal = 0;
+        let itemsHTML = '';
+
+        // 2. Nëse shporta është bosh
+        if (cart.length === 0) {
+            itemsContainer.innerHTML = "<p style='padding:10px; color:#777;'>Shporta është bosh.</p>";
+            subtotalEl.innerText = "€0.00";
+            totalEl.innerText = "€0.00";
+            return;
+        }
+
+        // 3. Llogarisim totalet dhe krijojmë HTML për çdo produkt
+        cart.forEach(item => {
+            // Pastrojmë çmimin (psh: "250,00 €" -> 250.00)
+            let rawPrice = parseFloat(item.price.toString().replace('€', '').replace(',', ''));
+            let itemTotal = rawPrice * item.quantity;
+            subtotal += itemTotal;
+
+            // Krijojmë design-in për çdo rresht produkti
+            // (Kam shtuar pak CSS inline që të duket bukur brenda containerit tënd)
+            itemsHTML += `
+                <div class="summary-item" style="display: flex; align-items: center; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
+                    <div style="width: 50px; height: 50px; flex-shrink: 0; margin-right: 15px;">
+                        <img src="${item.image}" alt="${item.name}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 4px;">
+                    </div>
+                    
+                    <div style="flex-grow: 1;">
+                        <div style="font-weight: 600; font-size: 14px; color: #333;">${item.name}</div>
+                        <div style="font-size: 12px; color: #777;">Sasia: ${item.quantity}</div>
+                    </div>
+
+                    <div style="font-weight: 600; font-size: 14px; color: #333;">
+                        €${itemTotal.toFixed(2)}
+                    </div>
+                </div>
+            `;
+        });
+
+        // 4. I shfaqim në HTML
+        itemsContainer.innerHTML = itemsHTML;
+
+        // 5. Përditësojmë Shifrat në fund (Subtotal, Shipping, Total)
+        if(subtotalEl) subtotalEl.innerText = "€" + subtotal.toFixed(2);
+        
+        // Ndryshojmë tekstin "Calculated at next step" në "€15.00"
+        if(shippingEl) {
+            shippingEl.innerText = "€" + SHIPPING_COST.toFixed(2);
+            shippingEl.style.fontWeight = "bold"; // E bëjmë pak më të theksuar
+        }
+
+        if(totalEl) totalEl.innerText = "€" + (subtotal + SHIPPING_COST).toFixed(2);
+    }
+
+    // Ekzekuto funksionin sapo hapet faqja
+    document.addEventListener('DOMContentLoaded', renderCartSummary);
+
+
+    // ==========================================
+    //  PJESA 2: BUTONI PAGUAJ (SERVER NODE.JS)
+    // ==========================================
+    const checkoutButton = document.getElementById('stripe-link'); 
+    const btnText = document.getElementById('btn-text'); // Sigurohu që ke këtë ID te span-i i butonit
+
+    checkoutButton.addEventListener('click', async function(e) {
+        e.preventDefault();
+
+        const firstName = document.getElementById('emri')?.value;
+        const email = document.getElementById('email')?.value;
+
+        if(!firstName || !email) {
+            alert("Ju lutem plotësoni Emrin dhe Email-in.");
+            return;
+        }
+
+        // Vizuale: Trego që po punon
+        if(btnText) btnText.innerText = "Duke u lidhur me Serverin...";
+        checkoutButton.disabled = true;
+
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        // Përgatitim listën për Serverin
+        const itemsForServer = cart.map(item => {
+            return {
+                name: item.name,
+                price: parseFloat(item.price.toString().replace('€', '').replace(',', '')),
+                quantity: item.quantity
+            };
+        });
+
+        // ⚠️ E RËNDËSISHME: Shtojmë Shipping tek lista që i çojmë serverit
+        // Kështu Stripe do e dijë që duhet të shtojë 15 Euro në faturë
+        itemsForServer.push({
+            name: "Shipping (Transporti)",
+            price: SHIPPING_COST,
+            quantity: 1
+        });
+
+        try {
+            console.log("Duke dërguar kërkesën te: ", SERVER_URL);
+            
+            const response = await fetch(SERVER_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ items: itemsForServer }),
+            });
+
+            if (!response.ok) {
+                throw new Error("Serveri nuk u përgjigj si duhet.");
+            }
+
+            const session = await response.json();
+
+            // Opsionale: Dërgo Emailin konfirmues te ti
+            const templateParams = {
+                customer_name: firstName + " " + (document.getElementById('mbiemri')?.value || ""),
+                customer_email: email,
+                order_items: JSON.stringify(itemsForServer),
+                total_price: "Total Dinamik (Me Shipping)"
+            };
+            emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams).catch(err => console.log("Email error (vazhdojmë)", err));
+
+            // RIDREJTIMI FINAL
+            window.location.href = session.url;
+
+        } catch (error) {
+            console.error("Gabim:", error);
+            alert("Ndodhi një gabim! Sigurohu që serveri (Terminalli i zi) është hapur.");
+            if(btnText) btnText.innerText = "Provo Përsëri";
+            checkoutButton.disabled = false;
+        }
+    });
+</script>
+</body>
+</html>

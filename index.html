@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eekoh | Luxury Store</title>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;500;800&family=Mr+De+Haviland&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="top-bar">
+            
+            <div class="nav-left">
+                <div class="hamburger-menu" id="hamburger-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+                
+                <a href="#" class="desktop-only">Home</a>
+            </div>
+            <div class="main-logo">
+                <img src="Images/eekoh_x_scs.svg" alt="Eekoh Logo" class="header-img-logo">
+            </div>
+            
+            <div class="nav-right">
+                <div class="currency">EUR <i class="fa-solid fa-chevron-down"></i></div>
+                <div class="cart-icon">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span id="cart-count-badge">0</span> </div>            </div>
+        </div>
+
+        <div class="hero-section">
+            <nav class="hero-nav">
+                <a href="watches.html" class="nav-link" id="link-watches">Shop Watches</a>
+
+                <div class="search-container">
+                    <form class="search-box">
+                        <button type="button" class="search-icon">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                        <input type="text" class="search-input" placeholder="Search...">
+                    </form>
+                </div>
+
+                <a href="apparel.html" class="nav-link" id="link-apparel">Shop Apparel</a>
+            </nav>
+
+            <div class="center-stage">
+                <video id="media-default" class="hero-media active" autoplay loop muted playsinline preload="auto">
+                    <source src="videos/Northern Lights Website Video (4).mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <img src="Images/Watches-Home.jpeg" id="media-watches" class="hero-media logo-img" alt="Watches Logo">
+                <img src="Images/Clothes-Home.jpeg" id="media-apparel" class="hero-media logo-img" alt="Apparel Logo">
+            </div>
+        </div>
+
+        <div class="mobile-nav-overlay" id="mobile-overlay"></div>
+        <div class="mobile-nav-sidebar" id="mobile-sidebar">
+            <div class="mobile-header">
+                <h3>Menu</h3>
+                <span class="close-mobile" id="close-mobile"><i class="fa-solid fa-xmark"></i></span>
+            </div>
+            <div class="mobile-links">
+                <a href="index.html">Home</a>
+                <a href="watches.html">Watches</a>
+                <a href="apparel.html">Apparel</a>
+            </div>
+        </div>
+
+    </header>
+
+    <!--SEKSIONI I DYTE-->
+    <section class="split-section">
+        <div class="split-content content-left">
+            <div class="text-wrapper">
+                <h2 class="section-title reveal">Eekoh in every tick</h2>
+                <p class="section-desc reveal">Hand-painted dials, crafted with passion and precision by our dedicated team.</p>
+                <a href="#" class="discover-btn reveal">DISCOVER</a>
+            </div>
+        </div>
+        
+        <div class="split-image">
+            <img src="Images/Watch-2.jpeg" alt="Luxury Watch Black">
+        </div>
+    </section>
+
+    <section class="split-section">
+        <div class="split-image">
+            <img src="Images/Watch-2.2.jpeg" alt="Watch Craftsmanship">
+        </div>
+        
+        <div class="split-content content-right">
+            <div class="text-wrapper align-right">
+                <h2 class="section-title reveal">Our Craft</h2>
+                <p class="section-desc reveal">Made with precision, premium craftsmanship, quality materials.</p>
+                <a href="#" class="discover-btn reveal">DISCOVER</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="feature-section">
+        <div class="feature-container">
+            <div class="feature-media-wrapper">
+                <video class="feature-video" autoplay loop muted playsinline>
+                    <source src="videos/c88fe3aa4edde32ab214c263825c4301_63d85e9187c4.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <div class="feature-text-content">
+                <h2 class="feature-title reveal">Handcrafted Timepieces</h2>
+                <p class="feature-desc reveal">Assembled by eekoh, featuring dial art created with the assistance of his wife.</p>
+                <a href="#" class="discover-btn reveal">EXPLORE THE COLLECTION</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+    
+        <div class="newsletter-container">
+            <h3 class="newsletter-title">Join the newsletter</h3>
+            <form class="newsletter-form" id="newsletter-form">
+                <input type="email" placeholder="Email address" class="newsletter-input" id="newsletter-email" required>
+                <button type="submit" class="newsletter-btn" id="newsletter-btn">SUBSCRIBE</button>
+            </form>
+            <p id="newsletter-message" style="display:none; color: green; font-size: 14px; margin-top: 10px; text-align: center;">
+                Thank you for subscribing! ✅
+            </p>
+        </div>
+    
+        <div class="footer-bottom">
+            <div class="footer-logo">eekoh</div>
+    
+            <div class="footer-socials">
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+    
+            <div class="footer-currency">
+                EUR <i class="fa-solid fa-chevron-down"></i>
+            </div>
+    
+            <ul class="footer-links">
+                <li><a href="policies.html#terms">Terms of Service</a></li>
+                <li><a href="policies.html#privacy">Privacy Policy</a></li>
+                <li><a href="policies.html#shipping">Shipping Policy</a></li>
+                <li><a href="policies.html#returns">Returns & FAQ</a></li>
+                <li><a href="policies.html#contact">Contact Support</a></li>
+            </ul>
+    
+            <div class="copyright-text">
+                &copy; 2026 Official EEKOH Website - Custom Timepieces
+            </div>
+        </div>
+    
+    </footer>
+    <script src="script.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+         //SEKSIONI PER EMAILJS
+    (function() {
+        // ZËVENDËSO ME PUBLIC KEY TËND (Atë që përdore te Checkout)
+        emailjs.init("FERSJaRQp6LNWdyG5");
+    })();
+
+    document.getElementById('newsletter-form').addEventListener('submit', function(event) {
+        // Ndalojmë ringarkimin e faqes
+        event.preventDefault();
+
+        // Ndryshojmë butonin sa për efekt
+        const btn = document.getElementById('newsletter-btn');
+        const originalText = btn.innerText;
+        btn.innerText = "SENDING...";
+
+        // Marrim emailin
+        const emailValue = document.getElementById('newsletter-email').value;
+
+        // Përgatisim parametrat
+        const templateParams = {
+            user_email: emailValue
+        };
+
+        // --- KONFIGURIMI ---
+        const SERVICE_ID = "service_qljrotg";      // Njësoj si te Checkout
+        const TEMPLATE_ID = "template_5z7bq3a";   // ID e Template-it të Newsletter (Hapi 1)
+
+        // Dërgojmë emailin
+        emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams)
+            .then(function() {
+                // SUKSES
+                btn.innerText = "SUBSCRIBED";
+                document.getElementById('newsletter-form').reset(); // Pastro fushën
+                
+                // Shfaq mesazhin jeshil
+                const msg = document.getElementById('newsletter-message');
+                msg.style.display = 'block';
+                
+                // Fshihe pas 4 sekondash
+                setTimeout(() => { 
+                    msg.style.display = 'none'; 
+                    btn.innerText = originalText;
+                }, 4000);
+
+            }, function(error) {
+                // GABIM
+                console.log('FAILED...', error);
+                btn.innerText = originalText;
+                alert("Ndodhi një gabim. Provoni përsëri.");
+            });
+    });
+    </script>
+
+
+</body>
+</html>

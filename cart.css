@@ -1,0 +1,158 @@
+/* Sfondi i përgjithshëm */
+body {
+    background-color: #F0EFEA; /* Ngjyra bezhë si në foto */
+    font-family: 'Inter', sans-serif;
+    color: #111;
+    margin: 0;
+}
+
+.full-cart-container {
+    max-width: 900px;
+    margin: 60px auto; /* Qendër */
+    padding: 0 20px;
+}
+
+/* Titulli */
+#cart-page-title {
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 50px;
+}
+
+/* Etiketat (Item, Quantity, Price) */
+.cart-labels {
+    display: grid;
+    grid-template-columns: 3fr 1fr 1fr 0.5fr; /* Ndarja e kolonave */
+    font-size: 13px;
+    text-transform: uppercase;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.cart-divider {
+    border: 0;
+    border-top: 1px solid #ddd;
+    margin-bottom: 30px;
+}
+
+/* --- ITEM ROW (Produkti) --- */
+.cart-page-item {
+    display: grid;
+    grid-template-columns: 3fr 1fr 1fr 0.5fr;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+/* Kolona e parë: Foto + Emër */
+.item-info-col {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.cart-page-img {
+    width: 80px;
+    height: 100px; /* Portret i vogël */
+    object-fit: cover;
+    background: #ccc;
+}
+
+.cart-page-name {
+    font-size: 16px;
+    font-weight: 400;
+}
+
+/* Dropdown i sasisë */
+.qty-select {
+    padding: 8px 12px;
+    font-size: 14px;
+    background: transparent;
+    border: 1px solid #999;
+    border-radius: 0;
+    cursor: pointer;
+    width: 60px;
+}
+
+/* Çmimi */
+.item-price-col {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* Butoni Fshij (X) */
+.btn-remove-item {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #999;
+    font-size: 18px;
+    transition: color 0.2s;
+}
+
+.btn-remove-item:hover { color: #000; }
+
+/* --- FOOTER (Totali & Butonat) --- */
+.cart-footer {
+    margin-top: 40px;
+}
+
+.cart-subtotal-row {
+    display: flex;
+    justify-content: flex-end; /* Djathtas */
+    gap: 50px;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 40px;
+}
+
+.cart-buttons-row {
+    display: flex;
+    justify-content: space-between; /* Një majtas, një djathtas */
+    align-items: center;
+}
+
+/* Butoni Majtas (Back) */
+.btn-back-shopping {
+    text-decoration: none;
+    color: #111;
+    border: 1px solid #111;
+    padding: 15px 30px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-back-shopping:hover {
+    background: #111;
+    color: #fff;
+}
+
+/* Butoni Djathtas (Checkout) */
+.btn-checkout-page {
+    background-color: #001f3f; /* Bluja jote e errët */
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+.btn-checkout-page:hover {
+    opacity: 0.9;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .cart-labels { display: none; } /* Fsheh etiketat në telefon */
+    .cart-page-item {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 15px;
+    }
+    .item-info-col { grid-column: 1 / -1; }
+    .cart-buttons-row { flex-direction: column-reverse; gap: 15px; }
+    .btn-back-shopping, .btn-checkout-page { width: 100%; text-align: center; }
+}

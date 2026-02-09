@@ -1,0 +1,336 @@
+/* SFONDI DHE FONTET */
+body {
+    background-color: #fff;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+/* --- 1. HEADER LART (Back Button) --- */
+.top-nav-header {
+    display: flex;
+    justify-content: flex-end; /* E shtyn butonin djathtas */
+    align-items: center;       /* E qendërzon vertikalisht */
+    padding: 20px 5%;
+    background: #fff;
+    border-bottom: 1px solid #f0f0f0;
+    height: 60px; /* I japim pak lartësi fikse që të duket mirë */
+}
+
+.back-link-top {
+    text-decoration: none;
+    color: #111;
+    font-size: 16px; /* E zmadhuar (ishte 14px) */
+    font-weight: 600; /* Pak më e trashë */
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: color 0.2s;
+}
+
+.back-link-top:hover {
+    color: #555;
+    text-decoration: underline;
+}
+
+/* --- RREGULLI PËR TELEFON (XHDUKJE) --- */
+@media (max-width: 768px) {
+    .top-nav-header {
+        display: none; /* Kjo e heq komplet shiritin e sipërm në telefon */
+    }
+}
+
+/* --- 2. LOGOJA BRENDA FORMULARIT --- */
+.checkout-branding {
+    text-align: center; /* Logo në mes */
+    margin-bottom: 25px;
+    margin-top: 10px;
+}
+
+.brand-img {
+    height: 70px; /* Logo e madhe dhe e dukshme */
+    width: auto;
+    display: block;
+    margin: 0 auto; /* Siguron që është në qendër */
+}
+
+/* Rregullim i vogël për Express Checkout që të rrijë bukur poshtë logos */
+.express-checkout {
+    margin-bottom: 40px;
+    text-align: center;
+}
+/* Përmirësim për Express Checkout */
+.express-checkout {
+    margin-bottom: 40px; /* Pak më shumë hapësirë poshtë butonave */
+    text-align: center;
+    border: 1px solid #e1e1e1; /* Opsionale: Kornizë rreth butonave si në Shopify */
+    padding: 20px;
+    border-radius: 5px;
+    background: #fff;
+}
+
+/* EXPRESS CHECKOUT (Butonat e zinj) */
+.express-checkout {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.express-title {
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.express-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.btn-express {
+    flex: 1; /* Ndahen 50/50 */
+    border: none;
+    border-radius: 5px;
+    height: 45px;
+    cursor: pointer;
+    font-size: 18px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: opacity 0.2s;
+}
+
+.btn-express:hover { opacity: 0.9; }
+
+.btn-apple { background-color: #000; } /* E zezë për Apple */
+.btn-google { background-color: #000; } /* E zezë për Google */
+
+/* Vija ndarëse "OR" */
+/* .divider-or {
+    position: relative;
+    text-align: center;
+    margin: 20px 0;
+    border-bottom: 1px solid #e1e1e1;
+    line-height: 0.1em;
+} */
+
+.or-text {
+    background: #fff;
+    padding: 0 10px;
+    color: #777;
+    font-size: 12px;
+}
+
+/* LAYOUT KRYESOR (2 KOLONA) */
+.checkout-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ANA E MAJTË (BARDHË) */
+.checkout-left {
+    flex: 1.2; /* Zë pak më shumë vend */
+    padding: 40px 5%;
+    border-right: 1px solid #e1e1e1;
+}
+
+/* ANA E DJATHTË (GRI E HAPUR) */
+.checkout-right {
+    flex: 0.8;
+    background-color: #fafafa;
+    padding: 40px 5%;
+}
+
+/* HAPAT (Breadcrumbs) */
+.checkout-steps {
+    font-size: 12px;
+    margin-bottom: 30px;
+    color: #777;
+}
+
+.step.active {
+    color: #000;
+    font-weight: 600;
+}
+
+.step-divider {
+    margin: 0 10px;
+    font-size: 10px;
+}
+
+/* FORMULARI */
+.form-section {
+    margin-bottom: 30px;
+}
+
+.form-section h3 {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.input-field {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #d9d9d9;
+    border-radius: 5px;
+    font-size: 14px;
+    transition: border 0.2s;
+    font-family: 'Inter', sans-serif;
+}
+
+.input-field:focus {
+    border-color: #001f3f;
+    outline: none;
+}
+
+.full-width {
+    width: 100%;
+    box-sizing: border-box; /* Siguron që padding nuk rrit gjerësinë */
+}
+
+/* --- BUTONI COMPLETE ORDER (FULL WIDTH) --- */
+
+.checkout-actions {
+    margin-top: 25px;
+    width: 100%; /* Sigurohemi që kutia e butonit zë gjithë vendin */
+    display: block;
+}
+
+.btn-continue {
+    background-color: #001f3f;
+    color: white;
+    padding: 18px 30px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px; /* E zmadhova pak fontin që të duket më mirë në buton të madh */
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+    
+    /* KJO E BËN MAGJINË: */
+    width: 100%;        /* E detyron të zgjatet sa gjithë gjerësia e formës */
+    display: block;     /* Sillet si bllok */
+    text-align: center; /* E mban tekstin në mes */
+}
+
+.btn-continue:hover {
+    background-color: #003366;
+}
+
+/* ORDER SUMMARY (Ana e Djathtë) */
+.summary-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.item-img-wrapper {
+    position: relative;
+    width: 65px;
+    height: 65px;
+    background: #fff;
+    border: 1px solid #e1e1e1;
+    border-radius: 8px;
+    padding: 2px;
+}
+
+.item-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.item-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #666;
+    color: white;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.item-info { flex: 1; }
+
+.item-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+    color: #333;
+}
+
+.item-variant {
+    font-size: 12px;
+    color: #777;
+    margin: 3px 0 0 0;
+}
+
+.item-price {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* TOTALI */
+.pricing-rows {
+    border-top: 1px solid #e1e1e1;
+    border-bottom: 1px solid #e1e1e1;
+    padding: 20px 0;
+    margin-top: 20px;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: #555;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 20px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #000;
+}
+
+.total-price {
+    font-size: 22px;
+}
+
+/* RESPONSIVE PËR TELEFON */
+@media (max-width: 900px) {
+    .checkout-container {
+        flex-direction: column-reverse; /* Totali del lart në telefon, formulari poshtë */
+    }
+    
+    .checkout-left, .checkout-right {
+        padding: 20px;
+        border-right: none;
+    }
+
+    .checkout-right {
+        background-color: #fafafa;
+        border-bottom: 1px solid #e1e1e1;
+    }
+}

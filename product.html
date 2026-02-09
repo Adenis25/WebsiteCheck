@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eekoh | Luxury Store</title>
+    
+
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;500;800&family=Mr+De+Haviland&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="product.css">
+    <link rel="stylesheet" href="watches.css">
+</head>
+<body>
+
+    <header>
+        <div class="top-bar">
+            <div class="nav-left">
+                <div class="hamburger-menu" id="hamburger-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+
+                <div class="desktop-nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="watches.html">Watches</a>
+                    <a href="apparel.html">Apparel</a>
+                </div>
+            </div>
+            
+            <div class="main-logo">
+                <a href="index.html">
+                    <img src="Images/eekoh_x_scs.svg" alt="Eekoh Logo" class="header-img-logo">
+                </a>
+            </div>
+            
+            <div class="nav-right">
+                <div class="cart-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+            </div>
+        </div>
+
+        <div class="mobile-nav-overlay" id="mobile-overlay"></div>
+        <div class="mobile-nav-sidebar" id="mobile-sidebar">
+            <div class="mobile-header">
+                <h3>Menu</h3>
+                <span class="close-mobile" id="close-mobile"><i class="fa-solid fa-xmark"></i></span>
+            </div>
+            <div class="mobile-links">
+                <a href="index.html">Home</a>
+                <a href="watches.html">Watches</a>
+                <a href="apparel.html">Apparel</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="breadcrumbs">
+        <a href="index.html">Home</a> » <a href="watches.html">Store</a> » <span id="breadcrumb-title">Product Name</span>
+    </div>
+
+    <section class="product-container">
+        
+        <div class="product-gallery">
+            <div class="thumbnail-list" id="thumbnail-container">
+                </div>
+
+            <div class="main-image-view">
+                <img id="main-product-img" src="" alt="Main Product Image">
+            </div>
+        </div>
+
+        <div class="product-details">
+            <h1 id="product-title" class="p-title">Loading...</h1>
+            <h2 id="product-price" class="p-price">€0.00</h2>
+
+            <div class="action-buttons">
+                <div class="quantity-selector">
+                    <select>
+                        <option>1</option>
+                        <option>2</option>
+                        <option>3</option>
+                    </select>
+                </div>
+                <button class="add-to-cart-btn">Add to Cart</button>
+            </div>
+
+            <button class="apple-pay-btn"> <i class="fa-brands fa-apple"></i> Pay</button>
+
+            <div class="see-more">See more <i class="fa-solid fa-chevron-down"></i></div>
+
+            <div class="accordion-section">
+                <div class="accordion-item">
+                    <div class="accordion-header">Details <span>+</span></div>
+                    <div class="accordion-body">
+                        <p>Hand-painted dial, premium stainless steel case, sapphire crystal.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">Quality Guarantee & Returns <span>+</span></div>
+                    <div class="accordion-body">
+                        <p>Hand-painted dial, premium stainless steel case, sapphire crystal.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</section>
+
+<section class="related-products">
+    <h2 class="related-heading">More like this</h2>
+
+    <div class="product-grid">
+        
+        <div class="product-card">
+            <a href="product.html?id=northern-lights" class="product-link">
+                <div class="image-wrapper">
+                    <img src="Images/Watch1.jpg" alt="Northern Lights" class="img-front">
+                    <img src="Images/Watch1.1.jpg" alt="Northern Lights Back" class="img-back">
+                </div>
+                <h3 class="product-title">Northern Lights Watch</h3>
+                <p class="product-price">€250.36</p>
+            </a>
+        </div>
+
+        <div class="product-card">
+            <a href="product.html?id=sunburst-date" class="product-link">
+                <div class="image-wrapper">
+                    <img src="Images/Watch22.jpg" alt="Sunburst Date" class="img-front">
+                    <img src="Images/Watch-2.2.jpeg" alt="Sunburst Date Back" class="img-back">
+                </div>
+                <h3 class="product-title">Sunburst Date Watch</h3>
+                <p class="product-price">€172.66</p>
+            </a>
+        </div>
+
+        <div class="product-card">
+            <a href="product.html?id=ocean-watch" class="product-link">
+                <div class="image-wrapper">
+                    <span class="sold-out-badge">Sold Out</span>
+                    <img src="Images/Watch3.jpg" alt="Ocean Watch" class="img-front">
+                    <img src="Images/Watch3,3.jpg" alt="Ocean Watch Back" class="img-back">
+                </div>
+                <h3 class="product-title">Ocean Watch</h3>
+                <p class="product-price">€189.93</p>
+            </a>
+        </div>
+
+        <div class="product-card">
+            <a href="product.html?id=mont-watch" class="product-link">
+                <div class="image-wrapper">
+                    <span class="sold-out-badge">Sold Out</span>
+                    <img src="Images/Watch4.jpg" alt="Mont Watch" class="img-front">
+                    <img src="Images/Watch4.4.jpg" alt="Mont Watch Back" class="img-back">
+                </div>
+                <h3 class="product-title">Mont Watch</h3>
+                <p class="product-price">€189.93</p>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+
+<footer class="site-footer">
+    
+    <div class="newsletter-container">
+        <h3 class="newsletter-title">Join the newsletter</h3>
+        <form class="newsletter-form" id="newsletter-form">
+            <input type="email" placeholder="Email address" class="newsletter-input" id="newsletter-email" required>
+            <button type="submit" class="newsletter-btn" id="newsletter-btn">SUBSCRIBE</button>
+        </form>
+        <p id="newsletter-message" style="display:none; color: green; font-size: 14px; margin-top: 10px; text-align: center;">
+            Thank you for subscribing! ✅
+        </p>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="footer-logo">eekoh</div>
+
+        <div class="footer-socials">
+            <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+
+        <div class="footer-currency">
+            EUR <i class="fa-solid fa-chevron-down"></i>
+        </div>
+
+        <ul class="footer-links">
+            <li><a href="policies.html#terms">Terms of Service</a></li>
+            <li><a href="policies.html#privacy">Privacy Policy</a></li>
+            <li><a href="policies.html#shipping">Shipping Policy</a></li>
+            <li><a href="policies.html#returns">Returns & FAQ</a></li>
+            <li><a href="policies.html#contact">Contact Support</a></li>
+        </ul>
+
+        <div class="copyright-text">
+            &copy; 2026 Official EEKOH Website - Custom Timepieces
+        </div>
+    </div>
+
+</footer>
+
+    <div class="cart-overlay" id="cart-overlay"></div>
+
+    <div class="cart-sidebar" id="cart-sidebar">
+        
+        <div class="cart-header">
+            <h3><i class="fa-solid fa-check"></i> Added to cart</h3>
+            <span class="close-cart" id="close-cart"><i class="fa-solid fa-xmark"></i></span>
+        </div>
+
+        <div class="cart-item-preview">
+            <img id="cart-img" src="" alt="Product">
+            <div class="cart-item-info">
+                <h4 id="cart-title">Loading...</h4>
+                <p id="cart-price">€0.00</p>
+                <p class="cart-qty">Quantity: 1</p>
+            </div>
+        </div>
+
+        <div class="cart-actions">
+            <div class="subtotal">
+                <span>Cart Subtotal (1 item):</span>
+                <span id="cart-total-price" style="font-weight: 700;">€0.00</span>
+            </div>
+            
+            <div class="cart-buttons">
+                <button class="btn-view-cart">View Cart</button>
+                <button class="btn-checkout" onclick="window.location.href='checkout.html'">Checkout</button>
+            </div>
+        </div>
+
+        <div class="cart-upsell">
+            <h4>You may also like</h4>
+            
+            <div id="upsell-container"></div>
+            
+        </div>
+
+    </div>
+
+    <script src="product.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+         //SEKSIONI PER EMAILJS
+    (function() {
+        // ZËVENDËSO ME PUBLIC KEY TËND (Atë që përdore te Checkout)
+        emailjs.init("FERSJaRQp6LNWdyG5");
+    })();
+
+    document.getElementById('newsletter-form').addEventListener('submit', function(event) {
+        // Ndalojmë ringarkimin e faqes
+        event.preventDefault();
+
+        // Ndryshojmë butonin sa për efekt
+        const btn = document.getElementById('newsletter-btn');
+        const originalText = btn.innerText;
+        btn.innerText = "SENDING...";
+
+        // Marrim emailin
+        const emailValue = document.getElementById('newsletter-email').value;
+
+        // Përgatisim parametrat
+        const templateParams = {
+            user_email: emailValue
+        };
+
+        // --- KONFIGURIMI ---
+        const SERVICE_ID = "service_qljrotg";      // Njësoj si te Checkout
+        const TEMPLATE_ID = "template_5z7bq3a";   // ID e Template-it të Newsletter (Hapi 1)
+
+        // Dërgojmë emailin
+        emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams)
+            .then(function() {
+                // SUKSES
+                btn.innerText = "SUBSCRIBED";
+                document.getElementById('newsletter-form').reset(); // Pastro fushën
+                
+                // Shfaq mesazhin jeshil
+                const msg = document.getElementById('newsletter-message');
+                msg.style.display = 'block';
+                
+                // Fshihe pas 4 sekondash
+                setTimeout(() => { 
+                    msg.style.display = 'none'; 
+                    btn.innerText = originalText;
+                }, 4000);
+
+            }, function(error) {
+                // GABIM
+                console.log('FAILED...', error);
+                btn.innerText = originalText;
+                alert("Ndodhi një gabim. Provoni përsëri.");
+            });
+    });
+    </script>
+
+</body>
+</html>v

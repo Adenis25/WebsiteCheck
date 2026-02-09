@@ -1,0 +1,734 @@
+/* --- RESETIMI BAZË --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f0f0e7;
+    color: #fff;
+    overflow-x: hidden; /* Heq scroll-in horizontal */
+}
+
+/* --- 1. SHIRITI I SIPËRM (TOP BAR) --- */
+.top-bar {
+    background-color: #E5E5E5; /* Gri shumë e lehtë dhe e pastër */
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 60px 40px;
+    font-size: 12px; /* Tekst i vogël elegant */
+    color: #000;
+    position: relative;
+    z-index: 20;
+}
+
+.nav-left a {
+    text-decoration: none;
+    color: #000;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 10px;
+}
+
+/* Stilimi i Logos në Top Bar */
+/* --- KOD I RI PËR LOGON IMAZH --- */
+/* Stilimi i Logos Qendrore */
+.main-logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    /* Qendërzon imazhin vertikalisht nëse heqim flex */
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%; /* Merr lartësinë e shiritit */
+}
+
+/* Stilimi specifik i imazhit të logos */
+.header-img-logo {
+    /* Kjo siguron që logoja mos të jetë më e lartë se shiriti (që është 70px) */
+    max-height: 50px; 
+    width: auto; /* Ruan proporcionet e logos */
+    display: block;
+    
+    /* Opsionale: Nëse logoja jote është e zezë dhe do ta bësh pak gri si tekstet anash */
+    /* opacity: 0.8; */
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.currency, .cart-icon {
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.cart-icon {
+    position: relative;
+    cursor: pointer;
+    font-size: 22px; /* E zmadhova pak ikonën (ishte 20px ose default) */
+}
+
+.currency i {
+    font-size: 9px;
+    margin-left: 4px;
+}
+
+
+/* --- SINGLE PRODUCT PAGE --- */
+
+/* Breadcrumbs */
+.breadcrumbs {
+    padding: 20px 40px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: #555;
+    background-color: #F0EFEA;
+}
+
+.breadcrumbs a {
+    text-decoration: none;
+    color: #111;
+}
+
+/* Layout Kryesor */
+.product-container {
+    display: flex;
+    padding: 20px 40px 80px 40px;
+    background-color: #F0EFEA;
+    gap: 50px;
+    min-height: 80vh;
+}
+
+/* --- ANA E MAJTË (FOTOT) --- */
+.product-gallery {
+    flex: 1.5; /* Zë 60% të faqes */
+    display: flex;
+    gap: 20px;
+}
+
+/* Lista vertikale e fotove të vogla */
+.thumbnail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 80px; /* Gjerësia e thumbnails */
+}
+
+.thumb-img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+}
+
+.thumb-img:hover, .active-thumb {
+    border: 2px solid #001f3f; /* Kornizë blu kur zgjidhet */
+}
+
+/* Fotoja e Madhe */
+.main-image-view {
+    flex-grow: 1;
+    background-color: #ddd; /* Sfond gri nëse foto s'ka mbushje */
+    aspect-ratio: 4/5; /* Përmasa si në screenshot */
+}
+
+.main-image-view img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- ANA E DJATHTË (DETAJET) --- */
+.product-details {
+    flex: 1; /* Zë 40% të faqes */
+    padding-top: 20px;
+}
+
+.p-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 32px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    color: #111;
+}
+
+.p-price {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 30px;
+    color: #000;
+}
+
+/* Butonat */
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.quantity-selector select {
+    padding: 15px 20px;
+    border: 1px solid #ccc;
+    background: transparent;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.add-to-cart-btn {
+    flex-grow: 1;
+    background-color: #001f3f; /* Bluja e errët */
+    color: white;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #003366;
+}
+
+.apple-pay-btn {
+    width: 100%;
+    background-color: #000;
+    color: white;
+    border: none;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    cursor: pointer;
+    border-radius: 4px; /* Butonat e Apple janë pak të rrumbullakosur */
+}
+
+.see-more {
+    text-align: center;
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 40px;
+    cursor: pointer;
+}
+
+/* --- ACCORDIONS (Details & Quality) --- */
+
+.accordion-section {
+    margin-top: 40px;
+    border-top: 1px solid #dcdcdc; /* Vija sipër 'Details' */
+}
+
+.accordion-item {
+    border-bottom: 1px solid #dcdcdc; /* Vija ndarëse poshtë secilës */
+    overflow: hidden; /* E rëndësishme për animacionin */
+}
+
+.accordion-header {
+    padding: 20px 0;
+    display: flex;
+    justify-content: space-between; /* Teksti majtas, plusi djathtas */
+    align-items: center;
+    cursor: pointer;
+    
+    /* Stili i Tekstit */
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #000; /* E zezë siç kërkove */
+    transition: color 0.3s ease;
+}
+
+.accordion-header:hover {
+    opacity: 0.7;
+}
+
+/* Shenja Plus (+) */
+.accordion-header span {
+    font-size: 18px;
+    font-weight: 400;
+    transition: transform 0.3s ease; /* Animacion rrotullimi */
+}
+
+/* Pjesa e Tekstit që hapet (fillimisht e mbyllur) */
+.accordion-body {
+    max-height: 0; /* Lartësia 0 = e mbyllur */
+    overflow: hidden;
+    transition: max-height 0.3s ease-out; /* Animacion i butë hapjeje */
+    
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: #555;
+    line-height: 1.6;
+    padding-right: 20px;
+}
+
+/* --- Kur është e Hapur (Active) --- */
+.accordion-item.active .accordion-header span {
+    transform: rotate(45deg); /* Plusi bëhet X */
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .product-container {
+        flex-direction: column;
+        padding: 20px;
+    }
+    .product-gallery {
+        flex-direction: column-reverse; /* Thumbnails poshtë fotos në celular */
+    }
+    .thumbnail-list {
+        flex-direction: row;
+        width: 100%;
+        overflow-x: auto;
+    }
+    .thumb-img {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+/* =========================================
+   SEKSIONI I RI: MORE LIKE THIS
+   ========================================= */
+
+   .related-products {
+    background-color: #F0EFEA;
+    padding: 0 40px 80px 40px;
+    border-top: 1px solid transparent;
+}
+
+.related-heading {
+    font-family: 'Inter', sans-serif;
+    font-size: 24px;
+    font-weight: 500;
+    color: #111;
+    margin-bottom: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #dcdcdc; /* Vija ndarëse sipër */
+}
+
+/* =========================================
+   SLIDE-OUT CART STYLES (VERSIONI I MADH)
+   ========================================= */
+
+/* Sfondi i Errët (Overlay) */
+.cart-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6); /* Pak më e errët për kontrast */
+    z-index: 998;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(3px);
+}
+
+/* Paneli Anësor - I ZMADHUAR */
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -550px; /* E fshehur (duhet të jetë sa gjerësia) */
+    width: 500px;  /* E ZMADHUAR NGA 400px */
+    height: 100%;
+    background-color: #f0f0e7;
+    z-index: 999;
+    padding: 40px; /* Më shumë hapësirë brenda */
+    box-shadow: -5px 0 20px rgba(0,0,0,0.15);
+    transition: right 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    overflow-y: auto;
+}
+
+/* Klasat aktive */
+.cart-overlay.active { opacity: 1; visibility: visible; }
+.cart-sidebar.active { right: 0; }
+
+/* Header i Shportës */
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #dcdcdc;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+    color: #000;
+}
+
+.cart-header h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 20px; /* Tekst më i madh */
+    font-weight: 500;
+}
+
+.close-cart {
+    font-size: 28px; /* X më i madh */
+    cursor: pointer;
+    color: #333;
+    transition: transform 0.2s;
+}
+.close-cart:hover { transform: rotate(90deg); }
+
+/* Preview i Produktit - I ZMADHUAR */
+.cart-item-preview {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 40px;
+    align-items: flex-start;
+}
+
+.cart-item-preview img {
+    width: 150px; /* FOTO MË E MADHE (Ishte 100px) */
+    height: 150px;
+    object-fit: cover;
+    background: #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.cart-item-info h4 {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px; /* Titulli më i madh */
+    font-weight: 600;
+    margin-bottom: 8px;
+    line-height: 1.4;
+    color: #000;
+}
+
+.cart-item-info #cart-price {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 5px;
+    color: #000;
+}
+
+.cart-qty { font-size: 14px; color: #666; }
+
+/* --- Totali dhe Butonat (Cart Actions) --- */
+
+.cart-actions {
+    border-top: 1px solid #dcdcdc;
+    border-bottom: 1px solid #dcdcdc;
+    padding: 25px 0;
+    margin-bottom: 40px;
+}
+
+.subtotal {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 500; /* Subtotal pak më i trashë */
+    margin-bottom: 25px;
+    color: #000;
+}
+
+/* KONFIGURIMI I BUTONAVE */
+.cart-buttons {
+    display: flex;
+    gap: 15px;
+    flex-direction: row; /* Desktop: Anash njëri-tjetrit */
+}
+
+.cart-buttons button {
+    flex: 1; /* Ndahen 50-50 */
+    padding: 16px 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    
+    /* --- KJO I BËN SHKRONJAT TË ZEZA E TË TRASHA --- */
+    font-weight: 700; /* Bold (e trashë) */
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-align: center;
+}
+
+/* Stili: View Cart (I bardhë me shkronja të ZEZA) */
+.btn-view-cart {
+    background: transparent;
+    border: 1px solid #000; /* Kornizë e zezë */
+    color: #000; /* Shkronja të zeza */
+    transition: all 0.2s;
+}
+.btn-view-cart:hover {
+    background: #f0f0f0;
+}
+
+/* Stili: Checkout (Sfond Blu, Shkronja të bardha) */
+/* Nëse do edhe këtu shkronja të zeza, hiq 'color: white' */
+.btn-checkout {
+    background: #001f3f;
+    border: 1px solid #001f3f;
+    color: white; /* Këtu duhet e bardhë që të lexohet mbi blunë */
+    transition: all 0.2s;
+}
+.btn-checkout:hover {
+    background: #003366;
+    border-color: #003366;
+}
+
+
+/* --- MOBILE RESPONSIVE --- */
+@media (max-width: 600px) {
+    .cart-buttons {
+        flex-direction: column; /* Njëri poshtë tjetrit në telefon */
+    }
+    
+    .cart-buttons button {
+        width: 100%;
+    }
+}
+
+/* YOU MAY ALSO LIKE (Brenda Shportës) */
+.cart-upsell h4 {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 25px;
+    color: #000;
+}
+
+.upsell-item {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    background: #f0f0e7;
+    padding: 20px; /* Më shumë padding */
+    align-items: center;
+    color: #000;
+    border-radius: 4px; /* Pak rrumbullakosje e lehtë */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05); /* Hije e lehtë */
+}
+
+.upsell-item img {
+    width: 100px; /* Foto të vogla pak më të mëdha */
+    height: 100px;
+    object-fit: cover;
+    border: 1px solid #f0f0f0;
+}
+
+.upsell-info { display: flex; flex-direction: column; justify-content: center; flex: 1;}
+.u-title { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+.u-price { font-size: 14px; color: #555; margin-bottom: 12px; font-weight: 500;}
+
+.btn-mini-view {
+    background: #001f3f;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    width: fit-content;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: background 0.2s;
+}
+
+.btn-mini-view:hover {
+    background: #003366;
+}
+
+/* Mobile Fix - E RËNDËSISHME */
+@media (max-width: 600px) {
+    .cart-sidebar { 
+        width: 100%; /* Në telefon zë gjithë ekranin */
+        right: -100%;
+        padding: 20px;
+    }
+    .cart-sidebar.active { right: 0; }
+    
+    .cart-item-preview img {
+        width: 100px; /* Në telefon i zvogëlojmë pak prapë */
+        height: 100px;
+    }
+}
+/* --- FOOTER & NEWSLETTER --- */
+
+.site-footer {
+    background-color: #f0f0e7; /* Vazhdon ngjyra bezhë e faqes */
+    padding: 60px 20px 80px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Nëse do hapësirë të zezë/vijë nga seksioni lart, shto margin-top ose border-top këtu */
+}
+
+/* --- KUTIA E NEWSLETTER --- */
+.newsletter-container {
+    background-color: #E2E0D9; /* Pak më e errët se sfondi për t'u dukur si kuti */
+    width: 100%;
+    max-width: 900px; /* Gjerësia e kutisë gri në screenshot */
+    padding: 100px 40px;
+    text-align: center;
+    margin-bottom: 60px; /* Largësia nga logoja poshtë */
+}
+
+.newsletter-title {
+    font-family: 'Inter', sans-serif; /* Duket si Inter Bold në foto */
+    font-size: 18px;
+    font-weight: 700;
+    color: #092238;
+    margin-bottom: 25px;
+}
+
+.newsletter-form {
+    display: flex;
+    justify-content: center;
+    gap: 15px; /* Hapësira mes Inputit dhe Butonit */
+    flex-wrap: wrap; /* Për celular që të dalin poshtë njëra tjetrës */
+}
+
+.newsletter-input {
+    background-color: #D3D1CB; /* Ngjyra gri e errët e fushës së shkrimit */
+    border: none;
+    padding: 18px 20px;
+    width: 300px; /* Gjerësia e fushës */
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: #333;
+    outline: none;
+}
+
+.newsletter-input::placeholder {
+    color: #555;
+}
+
+/* Butoni SUBSCRIBE */
+.newsletter-btn {
+    background-color: transparent;
+    border: 1px solid #092238;
+    color: #092238;
+    padding: 12px 30px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.newsletter-btn:hover {
+    background-color: #092238;
+    color: #fff;
+}
+
+/* --- FOOTER ELEMENTET (LOGO, LINKS) --- */
+.footer-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px; /* Hapësira vertikale mes elementëve */
+}
+
+.footer-logo {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #444; /* Gri e errët si në foto */
+}
+
+.footer-socials {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-socials a {
+    color: #555;
+    font-size: 18px;
+    transition: color 0.3s ease;
+}
+
+.footer-socials a:hover {
+    color: #000;
+}
+
+.footer-currency {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: #555;
+    cursor: pointer;
+}
+
+.footer-currency i {
+    font-size: 10px;
+    margin-left: 5px;
+}
+
+/* Lista e Linqeve */
+.footer-links {
+    list-style: none;
+    padding: 0;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Largësia mes rreshtave të linqeve */
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #555;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #000;
+}
+
+/* --- COPYRIGHT STYLE --- */
+.copyright-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px; /* Shumë i vogël si në screenshot */
+    color: #888; /* Gri e hapur */
+    margin-top: 25px; /* Hapësirë nga linqet sipër */
+    text-align: center;
+    font-weight: 400;
+    opacity: 0.8;
+}
+
+
+/* =========================================
+   MOBILE MENU STYLES (HAMBURGER)
+   ========================================= */
+
+/* --- MOBILE MENU FIXES --- */
+
+/* Sigurohemi që elementët majtas janë në vijë të drejtë */
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Rregullat për Telefon */
+@media (max-width: 768px) {
+    
+    /* Fshih linket e vjetra (Home, Watches, Apparel) */
+    .desktop-nav-links {
+        display: none;
+    }
+
+    /* Shfaq Hamburgerin */
+    .hamburger-menu {
+        display: block;
+    }
+}
+

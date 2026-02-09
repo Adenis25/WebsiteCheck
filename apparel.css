@@ -1,0 +1,506 @@
+/* --- RESETIMI BAZË --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f0f0e7;
+    color: #fff;
+    overflow-x: hidden; /* Heq scroll-in horizontal */
+}
+
+/* --- 1. SHIRITI I SIPËRM (TOP BAR) --- */
+.top-bar {
+    background-color: #E5E5E5; /* Gri shumë e lehtë dhe e pastër */
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 60px 40px;
+    font-size: 12px; /* Tekst i vogël elegant */
+    color: #000;
+    position: relative;
+    z-index: 20;
+}
+
+.nav-left a {
+    text-decoration: none;
+    color: #000;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 10px;
+}
+
+/* Stilimi i Logos në Top Bar */
+/* --- KOD I RI PËR LOGON IMAZH --- */
+/* Stilimi i Logos Qendrore */
+.main-logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    /* Qendërzon imazhin vertikalisht nëse heqim flex */
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%; /* Merr lartësinë e shiritit */
+}
+
+/* Stilimi specifik i imazhit të logos */
+.header-img-logo {
+    /* Kjo siguron që logoja mos të jetë më e lartë se shiriti (që është 70px) */
+    max-height: 50px; 
+    width: auto; /* Ruan proporcionet e logos */
+    display: block;
+    
+    /* Opsionale: Nëse logoja jote është e zezë dhe do ta bësh pak gri si tekstet anash */
+    /* opacity: 0.8; */
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.currency, .cart-icon {
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.cart-icon {
+    position: relative;
+    cursor: pointer;
+    font-size: 22px; /* E zmadhova pak ikonën (ishte 20px ose default) */
+}
+
+.currency i {
+    font-size: 9px;
+    margin-left: 4px;
+}
+
+/* --- SHOP SECTION (Kodi yt ekzistues i Watches) --- */
+
+.shop-section {
+    background-color: #F0EFEA; 
+    padding: 80px 40px;
+    min-height: 80vh; 
+    display: flex;
+    justify-content: center;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 30px; 
+    width: 100%;
+    max-width: 1400px;
+}
+
+/* Karta e Produktit */
+.product-card {
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.product-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+/* Efekt i lehtë kur bën hover */
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Imazhi dhe Wrapper */
+.image-wrapper {
+    position: relative; 
+    width: 100%;
+    aspect-ratio: 1 / 1; 
+    overflow: hidden;
+    margin-bottom: 20px;
+    background-color: #ddd; 
+}
+
+.image-wrapper img {
+    position: absolute; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+}
+
+/* --- Gjendja Normale --- */
+.img-front {
+    opacity: 1;
+    z-index: 2;
+}
+
+.img-back {
+    opacity: 0;
+    z-index: 1;
+}
+
+/* --- Gjendja kur bën HOVER mbi kartën e produktit --- */
+.product-card:hover .img-front {
+    opacity: 0;
+}
+
+.product-card:hover .img-back {
+    opacity: 1;
+    transform: scale(1.03); 
+}
+
+/* Badge "Sold Out" */
+.sold-out-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #000;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    z-index: 10;
+}
+
+/* Tipografia e Produktit */
+.product-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #111;
+    margin-bottom: 8px;
+    letter-spacing: 0.3px;
+}
+
+.product-price {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #333;
+}
+
+/* --- RESPONSIVE (Për Telefona) --- */
+
+@media (max-width: 600px) {
+    .product-grid {
+        /* KJO E BËN MAGJINË: 2 Kolona në vend të 1 */
+        grid-template-columns: repeat(2, 1fr); 
+        
+        /* Zvogëlojmë hapësirën mes produkteve që të ketë vend për fotot */
+        gap: 15px; 
+    }
+
+    .shop-section {
+        /* Zvogëlojmë padding anash që gridi të zërë më shumë vend */
+        padding: 40px 15px; 
+    }
+    
+    /* Zvogëlojmë pak shkrimin për telefon që të mos prishet radhitja */
+    .product-title {
+        font-size: 13px;
+        margin-bottom: 5px;
+    }
+    
+    .product-price {
+        font-size: 13px;
+    }
+
+    /* Për opsionet e ngjyrave (topat e vegjël) në telefon */
+    .color-options {
+        justify-content: center;
+        gap: 5px;
+    }
+    
+    .color-dot {
+        width: 12px;
+        height: 12px;
+    }
+}
+
+/* Opsionale: Vetëm për Apparel, bëji fotot pak më të gjata */
+.shop-section:has(.product-card a[href*="hoodie"]), 
+.shop-section:has(.product-card a[href*="joggers"]) {
+    /* Ose mund t'i shtosh një klasë specifike body-t tek apparel.html */
+}
+
+/* Mënyra më e thjeshtë: */
+/* Tek apparel.html shto klasën "apparel-grid" tek <div class="product-grid apparel-grid"> */
+
+.apparel-grid .image-wrapper {
+    aspect-ratio: 3 / 4; /* Format Portret (Më i gjatë) */
+}
+
+/* ========================================= */
+/* --- SHTESA PËR RATHËT E NGJYRAVE --- */
+/* ========================================= */
+
+.color-options {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 12px; /* Hapësirë e vogël nga çmimi */
+    position: relative;
+    z-index: 5; /* I bën të klikueshme */
+}
+
+.color-dot {
+    display: block;
+    width: 20px; /* Madhësia e rrethit */
+    height: 20px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 1px solid rgba(0,0,0,0.1);
+    transition: all 0.2s ease;
+}
+
+/* Ngjyra Blu */
+.color-dot.blue {
+    background-color: #2b3990;
+}
+
+/* Ngjyra Navy/E zezë */
+.color-dot.navy {
+    background-color: #0c0c1f;
+}
+
+/* Efekti kur zgjidhet (Active) */
+.color-dot.active {
+    box-shadow: 0 0 0 2px #F0EFEA, 0 0 0 3px #111; 
+}
+
+/* Hover mbi rrethin e vogël */
+.color-dot:hover {
+    transform: scale(1.1);
+}
+
+
+/* --- FOOTER & NEWSLETTER --- */
+
+.site-footer {
+    background-color: #f0f0e7; /* Vazhdon ngjyra bezhë e faqes */
+    padding: 60px 20px 80px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Nëse do hapësirë të zezë/vijë nga seksioni lart, shto margin-top ose border-top këtu */
+}
+
+/* --- KUTIA E NEWSLETTER --- */
+.newsletter-container {
+    background-color: #E2E0D9; /* Pak më e errët se sfondi për t'u dukur si kuti */
+    width: 100%;
+    max-width: 900px; /* Gjerësia e kutisë gri në screenshot */
+    padding: 100px 40px;
+    text-align: center;
+    margin-bottom: 60px; /* Largësia nga logoja poshtë */
+}
+
+.newsletter-title {
+    font-family: 'Inter', sans-serif; /* Duket si Inter Bold në foto */
+    font-size: 18px;
+    font-weight: 700;
+    color: #092238;
+    margin-bottom: 25px;
+}
+
+.newsletter-form {
+    display: flex;
+    justify-content: center;
+    gap: 15px; /* Hapësira mes Inputit dhe Butonit */
+    flex-wrap: wrap; /* Për celular që të dalin poshtë njëra tjetrës */
+}
+
+.newsletter-input {
+    background-color: #D3D1CB; /* Ngjyra gri e errët e fushës së shkrimit */
+    border: none;
+    padding: 18px 20px;
+    width: 300px; /* Gjerësia e fushës */
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: #333;
+    outline: none;
+}
+
+.newsletter-input::placeholder {
+    color: #555;
+}
+
+/* Butoni SUBSCRIBE */
+.newsletter-btn {
+    background-color: transparent;
+    border: 1px solid #092238;
+    color: #092238;
+    padding: 12px 30px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.newsletter-btn:hover {
+    background-color: #092238;
+    color: #fff;
+}
+
+/* --- FOOTER ELEMENTET (LOGO, LINKS) --- */
+.footer-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px; /* Hapësira vertikale mes elementëve */
+}
+
+.footer-logo {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #444; /* Gri e errët si në foto */
+}
+
+.footer-socials {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-socials a {
+    color: #555;
+    font-size: 18px;
+    transition: color 0.3s ease;
+}
+
+.footer-socials a:hover {
+    color: #000;
+}
+
+.footer-currency {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: #555;
+    cursor: pointer;
+}
+
+.footer-currency i {
+    font-size: 10px;
+    margin-left: 5px;
+}
+
+/* Lista e Linqeve */
+.footer-links {
+    list-style: none;
+    padding: 0;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Largësia mes rreshtave të linqeve */
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #555;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #000;
+}
+
+/* --- COPYRIGHT STYLE --- */
+.copyright-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px; /* Shumë i vogël si në screenshot */
+    color: #888; /* Gri e hapur */
+    margin-top: 25px; /* Hapësirë nga linqet sipër */
+    text-align: center;
+    font-weight: 400;
+    opacity: 0.8;
+}
+
+/* =========================================
+   MOBILE MENU STYLES (HAMBURGER)
+   ========================================= */
+
+/* --- HAMBURGER MENU FIX --- */
+
+/* 1. Në Desktop: Fshih Hamburgerin, shfaq 'Home' */
+.hamburger-menu {
+    display: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #111;
+}
+
+/* 2. Në Telefon (nën 768px) */
+@media (max-width: 768px) {
+    
+    /* 1. Për INDEX.HTML: Fsheh fjalën "Home" */
+    .nav-left .desktop-only {
+        display: none;
+    }
+
+    /* 2. Për WATCHES/APPAREL/PRODUCT: Fsheh grupin e linkeve (Kjo mungonte) */
+    .desktop-nav-links {
+        display: none !important;
+    }
+    
+    /* 3. Siguri shtesë: Fsheh çdo link që gjendet direkt në të majtë */
+    .nav-left > a {
+        display: none;
+    }
+
+    /* Shfaq Hamburgerin */
+    .hamburger-menu {
+        display: block;
+    }
+
+    /* Rregullim për videon në index */
+    .hero-nav {
+        display: none; 
+    }
+}
+
+/* 3. Stili i Panelit Anësor (Side Menu) */
+.mobile-nav-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5); z-index: 2000;
+    opacity: 0; visibility: hidden; transition: all 0.3s;
+}
+
+.mobile-nav-sidebar {
+    position: fixed; top: 0; left: -300px; width: 280px; height: 100%;
+    background: #F0EFEA; z-index: 2001; padding: 30px;
+    transition: left 0.4s ease;
+    box-shadow: 5px 0 15px rgba(0,0,0,0.1);
+}
+
+.mobile-nav-overlay.active { opacity: 1; visibility: visible; }
+.mobile-nav-sidebar.active { left: 0; }
+
+.mobile-links a {
+    display: block; font-size: 18px; margin-bottom: 20px;
+    text-decoration: none; color: #111; font-weight: 500;
+    font-family: 'Inter', sans-serif;
+}
+.mobile-header {
+    display: flex; justify-content: space-between; margin-bottom: 40px;
+    color: #000;
+}
+.close-mobile { font-size: 24px; cursor: pointer; }

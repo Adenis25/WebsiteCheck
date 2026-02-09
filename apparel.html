@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eekoh | Luxury Store</title>
+    
+
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;500;800&family=Mr+De+Haviland&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="apparel.css">
+</head>
+<body>
+
+    <header>
+        <div class="top-bar">
+            <div class="nav-left">
+                <div class="hamburger-menu" id="hamburger-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+
+                <div class="desktop-nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="watches.html">Watches</a>
+                    <a href="apparel.html">Apparel</a>
+                </div>
+            </div>
+            
+            <div class="main-logo">
+                <a href="index.html">
+                    <img src="Images/eekoh_x_scs.svg" alt="Eekoh Logo" class="header-img-logo">
+                </a>
+            </div>
+            
+            <div class="nav-right">
+                <div class="cart-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+            </div>
+        </div>
+
+        <div class="mobile-nav-overlay" id="mobile-overlay"></div>
+        <div class="mobile-nav-sidebar" id="mobile-sidebar">
+            <div class="mobile-header">
+                <h3>Menu</h3>
+                <span class="close-mobile" id="close-mobile"><i class="fa-solid fa-xmark"></i></span>
+            </div>
+            <div class="mobile-links">
+                <a href="index.html">Home</a>
+                <a href="watches.html">Watches</a>
+                <a href="apparel.html">Apparel</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="shop-section">
+        
+        <div class="product-grid">
+            
+            <div class="product-card">
+                <a href="product.html?id=hoodie" class="product-link">
+                    <div class="image-wrapper">
+                        <img src="Images/Clothe1.jpg" alt="Hoodie Front" class="img-front">
+                        
+                        <img src="Images/Clothe1.2.jpg" alt="Hoodie Back" class="img-back">
+                    </div>
+                    
+                    <h3 class="product-title">So Called Servant Hoodie</h3>
+                    <p class="product-price">€34.56</p>
+
+                    <div class="color-options">
+                        <span class="color-dot blue active" 
+                              data-front="Images/Clothe1.jpg" 
+                              data-back="Images/Clothe1.2.jpg"></span>
+                        
+                        <span class="color-dot navy" 
+                              data-front="Images/ClotheColor1.jpg" 
+                              data-back="Images/ClotheColor1.2.jpg"></span>
+                    </div>
+                    </a>
+            </div>
+
+            <div class="product-card">
+            <a href="product.html?id=joggers" class="product-link">
+                    <div class="image-wrapper">
+                        <img src="Images/Clothe2.jpg" alt="Joggers Front" class="img-front">
+                        <img src="Images/Clothe2.2.jpg" alt="Joggers Back" class="img-back">
+                    </div>
+                    
+                    <h3 class="product-title">So Called Servant Joggers</h3>
+                    <p class="product-price">€34.56</p>
+
+                    <div class="color-options">
+                        <span class="color-dot blue active" 
+                              data-front="Images/Clothe2.jpg" 
+                              data-back="Images/Clothe2.2.jpg"></span>
+                        
+                        <span class="color-dot navy" 
+                              data-front="Images/ClotheColor2.jpg" 
+                              data-back="Images/ClotheColor2.2.jpg"></span>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+    
+        <div class="newsletter-container">
+            <h3 class="newsletter-title">Join the newsletter</h3>
+            <form class="newsletter-form" id="newsletter-form">
+                <input type="email" placeholder="Email address" class="newsletter-input" id="newsletter-email" required>
+                <button type="submit" class="newsletter-btn" id="newsletter-btn">SUBSCRIBE</button>
+            </form>
+            <p id="newsletter-message" style="display:none; color: green; font-size: 14px; margin-top: 10px; text-align: center;">
+                Thank you for subscribing! ✅
+            </p>
+        </div>
+    
+        <div class="footer-bottom">
+            <div class="footer-logo">eekoh</div>
+    
+            <div class="footer-socials">
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+    
+            <div class="footer-currency">
+                EUR <i class="fa-solid fa-chevron-down"></i>
+            </div>
+    
+            <ul class="footer-links">
+                <li><a href="policies.html#terms">Terms of Service</a></li>
+                <li><a href="policies.html#privacy">Privacy Policy</a></li>
+                <li><a href="policies.html#shipping">Shipping Policy</a></li>
+                <li><a href="policies.html#returns">Returns & FAQ</a></li>
+                <li><a href="policies.html#contact">Contact Support</a></li>
+            </ul>
+    
+            <div class="copyright-text">
+                &copy; 2026 Official EEKOH Website - Custom Timepieces
+            </div>
+        </div>
+    
+    </footer>
+
+    <script src="script.js"></script>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+         //SEKSIONI PER EMAILJS
+    (function() {
+        // ZËVENDËSO ME PUBLIC KEY TËND (Atë që përdore te Checkout)
+        emailjs.init("FERSJaRQp6LNWdyG5");
+    })();
+
+    document.getElementById('newsletter-form').addEventListener('submit', function(event) {
+        // Ndalojmë ringarkimin e faqes
+        event.preventDefault();
+
+        // Ndryshojmë butonin sa për efekt
+        const btn = document.getElementById('newsletter-btn');
+        const originalText = btn.innerText;
+        btn.innerText = "SENDING...";
+
+        // Marrim emailin
+        const emailValue = document.getElementById('newsletter-email').value;
+
+        // Përgatisim parametrat
+        const templateParams = {
+            user_email: emailValue
+        };
+
+        // --- KONFIGURIMI ---
+        const SERVICE_ID = "service_qljrotg";      // Njësoj si te Checkout
+        const TEMPLATE_ID = "template_5z7bq3a";   // ID e Template-it të Newsletter (Hapi 1)
+
+        // Dërgojmë emailin
+        emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams)
+            .then(function() {
+                // SUKSES
+                btn.innerText = "SUBSCRIBED";
+                document.getElementById('newsletter-form').reset(); // Pastro fushën
+                
+                // Shfaq mesazhin jeshil
+                const msg = document.getElementById('newsletter-message');
+                msg.style.display = 'block';
+                
+                // Fshihe pas 4 sekondash
+                setTimeout(() => { 
+                    msg.style.display = 'none'; 
+                    btn.innerText = originalText;
+                }, 4000);
+
+            }, function(error) {
+                // GABIM
+                console.log('FAILED...', error);
+                btn.innerText = originalText;
+                alert("Ndodhi një gabim. Provoni përsëri.");
+            });
+    });
+    </script>
+
+</body>
+</html>v
